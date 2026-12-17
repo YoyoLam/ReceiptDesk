@@ -1,0 +1,10 @@
+﻿Windows x64，Python 3.11.9，包含 Tcl/Tk。请在本文件所在的 source 文件夹打开 PowerShell。
+以下步骤用于重新构建，运行已打包的程序可直接双击。
+
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install PyMuPDF==1.26.5 PyInstaller==6.22.3 pyinstaller-hooks-contrib==2026.11
+.\.venv\Scripts\python.exe -m PyInstaller --clean .\spec\报销助手.spec
+
+生成的程序在 dist 文件夹内。程序源文件、图标和 OCR 脚本均按 GNU AGPL 第 3 版提供，第三方组件遵循各自许可。
+
+图标和欢迎插图由 artwork.py 生成，已随源码提供。如需重新生成，请在构建前安装 Pillow 并运行 artwork.py。
